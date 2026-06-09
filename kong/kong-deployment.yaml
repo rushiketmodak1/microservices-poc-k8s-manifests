@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-kong-deployment
+  labels:
+    app: poc-kong
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-kong
+  template:
+    metadata:
+      labels:
+        app: poc-kong
+    spec: 
+      containers:
+      - name: kong
+        image: kong:3.9
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: proxy
+        - containerPort: 8001
+          name: admin
+        env:
+        - name: KONG_DATABASE
+          value: "off"
+        - name: KONG_DECLARATIVE_CONFIG
+          value: "/kong/declarative/kong.yml"
+        volumeMounts:
+        - name: kong-config
+          mountPath: /kong/declarative
+          readOnly: true
+      volumes:
+      - name: kong-config
+        configMap:
+          name: kong-config

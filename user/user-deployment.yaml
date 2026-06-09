@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-user-deployment
+  labels:
+    app: poc-user
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-user
+  template:
+    metadata:
+      labels:
+        app: poc-user
+    spec:
+      containers:
+      - name: user-poc
+        image: modakrushiket1/user-poc:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3001
+        env:
+        - name: PORT
+          value: "3001"
+        - name: MONGO_URI
+          value: mongodb://admin:admin123@mongo-svc:27017/usersdb?authSource=admin
+   

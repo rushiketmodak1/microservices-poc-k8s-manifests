@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-frontend-deployment
+  labels:
+    app: poc-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-frontend
+  template:
+    metadata:
+      labels:
+        app: poc-frontend
+    spec:
+      containers:
+      - name: frontend-poc
+        image: modakrushiket1/frontend-poc:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80

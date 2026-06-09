@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-product-deployment
+  labels:
+    app: poc-product
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-product
+  template:
+    metadata:
+      labels:
+        app: poc-product
+    spec: 
+      containers:
+      - name: product-poc
+        image: modakrushiket1/product-poc:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3002
+        env:
+        - name: PORT
+          value: "3002"
+        - name: MONGO_URI
+          value: mongodb://admin:admin123@mongo-svc:27017/productsdb?authSource=admin

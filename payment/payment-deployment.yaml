@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-payment-deployment
+  labels:
+    app: poc-payment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-payment
+  template:
+    metadata:
+      labels:
+        app: poc-payment
+    spec:
+      containers:
+      - name: payment-poc
+        image: modakrushiket1/payment-poc:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3004
+        env:
+        - name: PORT 
+          value: "3004"
+        - name: MONGO_URI
+          value: mongodb://admin:admin123@mongo-svc:27017/paymentsdb?authSource=admin

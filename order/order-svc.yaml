@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: poc-order-service
+spec:
+  selector:
+    app: poc-order
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3003

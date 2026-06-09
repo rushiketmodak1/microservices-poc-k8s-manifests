@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-order-deployment
+  labels:
+    app: poc-order
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-order
+  template:
+    metadata:
+      labels:
+        app: poc-order
+    spec:
+      containers:
+      - name: order-poc
+        image: modakrushiket1/order-poc:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3003
+        env:
+        - name: PORT
+          value: "3003"
+        - name: MONGO_URI
+          value: mongodb://admin:admin123@mongo-svc:27017/ordersdb?authSource=admin
+        - name: PRODUCT_URL
+          value: http://poc-product-service:80
+        - name: PAYMENT_URL
+          value: http://poc-payment-service:80
